@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop - Trang chủ</title>
+    <meta name="description" content="Cửa hàng điện tử hàng đầu với các sản phẩm hot, bán chạy và mới về">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="bi bi-shop"></i> TechShop
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">Trang chủ</a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="admin.html">
+                            <i class="bi bi-gear"></i> Quản trị
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section bg-light py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="display-4 fw-bold text-primary">Chào mừng đến TechShop</h1>
+                    <p class="lead">Khám phá những sản phẩm công nghệ hàng đầu với giá tốt nhất</p>
+                </div>
+                <div class="col-lg-6">
+                    <div class="search-box">
+                        <div class="input-group input-group-lg">
+                            <input type="text" class="form-control" id="searchInput" placeholder="Tìm kiếm sản phẩm...">
+                            <button class="btn btn-primary" type="button" id="searchBtn">
+                                <i class="bi bi-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filter & Sort Section -->
+    <section class="filter-section py-3 bg-white border-bottom">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <div class="btn-group" role="group">
+                        <input type="radio" class="btn-check" name="typeFilter" id="all" value="" checked>
+                        <label class="btn btn-outline-primary" for="all">Tất cả</label>
+                        
+                        <input type="radio" class="btn-check" name="typeFilter" id="hot" value="hot">
+                        <label class="btn btn-outline-primary" for="hot">Hot</label>
+                        
+                        <input type="radio" class="btn-check" name="typeFilter" id="banchay" value="banchay">
+                        <label class="btn btn-outline-primary" for="banchay">Bán chạy</label>
+                        
+                        <input type="radio" class="btn-check" name="typeFilter" id="moive" value="moive">
+                        <label class="btn btn-outline-primary" for="moive">Mới về</label>
+                    </div>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <select class="form-select d-inline-block w-auto" id="sortSelect">
+                        <option value="created_at:desc">Mới nhất</option>
+                        <option value="price:asc">Giá thấp đến cao</option>
+                        <option value="price:desc">Giá cao đến thấp</option>
+                        <option value="name:asc">Tên A-Z</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <main class="container my-5">
+        <!-- Hot Products -->
+        <section class="product-section mb-5" id="hotSection">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="section-title">
+                    <i class="bi bi-fire text-danger"></i> Sản phẩm Hot
+                </h2>
+                <button class="btn btn-outline-primary" onclick="loadMore('hot')">
+                    Xem thêm <i class="bi bi-arrow-right"></i>
+                </button>
+            </div>
+            <div class="row" id="hotProducts">
+                <!-- Products will be loaded here -->
+            </div>
+            <div class="text-center mt-4">
+                <button class="btn btn-primary load-more-btn" id="hotLoadMore" onclick="loadMore('hot')" style="display: none;">
+                    <i class="bi bi-plus-circle"></i> Tải thêm
+                </button>
+            </div>
+        </section>
+
+        <!-- Best Sellers -->
+        <section class="product-section mb-5" id="banchaySection">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="section-title">
+                    <i class="bi bi-star-fill text-warning"></i> Bán chạy
+                </h2>
+                <button class="btn btn-outline-primary" onclick="loadMore('banchay')">
+                    Xem thêm <i class="bi bi-arrow-right"></i>
+                </button>
+            </div>
+            <div class="row" id="banchayProducts">
+                <!-- Products will be loaded here -->
+            </div>
+            <div class="text-center mt-4">
+                <button class="btn btn-primary load-more-btn" id="banchayLoadMore" onclick="loadMore('banchay')" style="display: none;">
+                    <i class="bi bi-plus-circle"></i> Tải thêm
+                </button>
+            </div>
+        </section>
+
+        <!-- New Arrivals -->
+        <section class="product-section mb-5" id="moiveSection">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="section-title">
+                    <i class="bi bi-sparkle text-success"></i> Mới về
+                </h2>
+                <button class="btn btn-outline-primary" onclick="loadMore('moive')">
+                    Xem thêm <i class="bi bi-arrow-right"></i>
+                </button>
+            </div>
+            <div class="row" id="moiveProducts">
+                <!-- Products will be loaded here -->
+            </div>
+            <div class="text-center mt-4">
+                <button class="btn btn-primary load-more-btn" id="moiveLoadMore" onclick="loadMore('moive')" style="display: none;">
+                    <i class="bi bi-plus-circle"></i> Tải thêm
+                </button>
+            </div>
+        </section>
+
+        <!-- All Products (when filtered/searched) -->
+        <section class="product-section" id="allSection" style="display: none;">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="section-title" id="allSectionTitle">Kết quả tìm kiếm</h2>
+                <span class="badge bg-secondary" id="totalCount">0 sản phẩm</span>
+            </div>
+            <div class="row" id="allProducts">
+                <!-- Filtered products will be loaded here -->
+            </div>
+            <div class="text-center mt-4">
+                <button class="btn btn-primary load-more-btn" id="allLoadMore" onclick="loadMore('all')" style="display: none;">
+                    <i class="bi bi-plus-circle"></i> Tải thêm
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Loading Spinner -->
+    <div class="text-center my-5" id="loadingSpinner" style="display: none;">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Đang tải...</span>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5><i class="bi bi-shop"></i> TechShop</h5>
+                    <p>Cửa hàng điện tử hàng đầu Việt Nam</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p>&copy; 2024 TechShop. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="js/api.js"></script>
+    <script src="js/home.js"></script>
+</body>
+</html>
